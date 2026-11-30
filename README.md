@@ -15,3 +15,9 @@
 
   <p>理性规划，感性生活。</p>
 </div>
+
+## 项目架构
+
+ohmy. 使用 React 和 Spring Boot。本地与云端的后端共用 Neon PostgreSQL。
+
+![ohmy. 本地开发与云端部署架构](./assets/ohmy-architecture.svg)
