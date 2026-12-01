@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 332" width="720" role="img" aria-labelledby="title">
+<title id="title">ohmy. — CI/CD Architecture</title>
+<style>svg{font:14px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#292724}text{text-anchor:middle}.title{font-size:16px;font-weight:600}.sub{font-size:12px;fill:#605e59}.panel{fill:#f7f7f5;stroke:#d6d3d1;stroke-dasharray:5 4}.neutral{fill:#f7f7f5;stroke:#d6d3d1}.blue{fill:#e8eef5;stroke:#8299b5}.green{fill:#e9f1eb;stroke:#86a48e}.tan{fill:#f3ede3;stroke:#b49a72}.line{fill:none;stroke:#88827b;stroke-width:1.2;stroke-linejoin:round}.arrow{fill:#88827b}@media(prefers-color-scheme:dark){svg{fill:#ededeb}.sub{fill:#c1c0ba}.panel,.neutral{fill:#232323;stroke:#525252}.blue{fill:#293847;stroke:#6986a5}.green{fill:#293b30;stroke:#6e947b}.tan{fill:#3e3428;stroke:#a58b64}.line{stroke:#aaa59e}.arrow{fill:#aaa59e}}</style>
+<defs><marker id="end" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="arrow" d="M0 0L8 4L0 8Z"/></marker></defs>
+<style>.access{stroke-dasharray:4 3}</style>
+<rect class="panel" x="12" y="168" width="696" height="152" rx="10"/>
+<rect class="neutral" x="172" y="12" width="376" height="48" rx="6"/><text class="title" x="360" y="33">Code Push</text><text class="sub" x="360" y="50">Repository Change</text>
+<path class="line" d="M360 60V80" marker-end="url(#end)"/>
+<rect class="blue" x="172" y="80" width="376" height="48" rx="6"/><text class="title" x="360" y="101">GitHub Actions</text><text class="sub" x="360" y="118">Checks &amp; Build</text>
+<path class="line" d="M360 128V148H168V184" marker-end="url(#end)"/>
+<path class="line" d="M360 148H552V184" marker-end="url(#end)"/>
+<rect class="blue" x="28" y="184" width="280" height="48" rx="6"/><text class="title" x="168" y="205">Vercel</text><text class="sub" x="168" y="222">React Frontend</text>
+<rect class="green" x="412" y="184" width="280" height="48" rx="6"/><text class="title" x="552" y="205">Render</text><text class="sub" x="552" y="222">Spring Boot Backend</text>
+<path class="line access" d="M308 208H412" marker-end="url(#end)"/>
+<path class="line access" d="M168 256V232" marker-end="url(#end)"/>
+<rect class="tan" x="28" y="256" width="280" height="48" rx="6"/><text class="title" x="168" y="277">ohmy.linguio.dev</text><text class="sub" x="168" y="294">Production Website</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 444" width="720" role="img" aria-labelledby="title">
+<title id="title">ohmy. — Agent Collaboration Architecture</title>
+<style>svg{font:14px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#292724}text{text-anchor:middle}.title{font-size:16px;font-weight:600}.sub{font-size:12px;fill:#605e59}.panel{fill:#f7f7f5;stroke:#d6d3d1;stroke-dasharray:5 4}.neutral{fill:#f7f7f5;stroke:#d6d3d1}.blue{fill:#e8eef5;stroke:#8299b5}.green{fill:#e9f1eb;stroke:#86a48e}.tan{fill:#f3ede3;stroke:#b49a72}.line{fill:none;stroke:#88827b;stroke-width:1.2;stroke-linejoin:round}.arrow{fill:#88827b}@media(prefers-color-scheme:dark){svg{fill:#ededeb}.sub{fill:#c1c0ba}.panel,.neutral{fill:#232323;stroke:#525252}.blue{fill:#293847;stroke:#6986a5}.green{fill:#293b30;stroke:#6e947b}.tan{fill:#3e3428;stroke:#a58b64}.line{stroke:#aaa59e}.arrow{fill:#aaa59e}}</style>
+<defs><marker id="end" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="arrow" d="M0 0L8 4L0 8Z"/></marker></defs>
+<style>.access{stroke-dasharray:4 3}</style>
+<rect class="neutral" x="224" y="12" width="272" height="48" rx="6"/><text class="title" x="360" y="33">Task Definition</text><text class="sub" x="360" y="50">Scope and Acceptance Criteria</text>
+<path class="line" d="M360 60V80" marker-end="url(#end)"/>
+<rect class="panel" x="12" y="80" width="696" height="118" rx="10"/><text class="title" x="360" y="105">Repository Context</text>
+<rect class="blue" x="28" y="122" width="208" height="48" rx="6"/><text class="title" x="132" y="143">AGENTS.md</text><text class="sub" x="132" y="160">Project Conventions</text>
+<rect class="green" x="256" y="122" width="208" height="48" rx="6"/><text class="title" x="360" y="143">Skills</text><text class="sub" x="360" y="160">Personal Workflows</text>
+<rect class="tan" x="484" y="122" width="208" height="48" rx="6"/><text class="title" x="588" y="143">Project Docs</text><text class="sub" x="588" y="160">Notes and To-dos</text>
+<path class="line" d="M132 170V184H588V170"/>
+<path class="line" d="M360 170V216" marker-end="url(#end)"/>
+<rect class="blue" x="224" y="216" width="272" height="48" rx="6"/><text class="title" x="360" y="237">Implement &amp; Verify</text><text class="sub" x="360" y="254">Code Changes and Checks</text>
+<path class="line" d="M360 264V288" marker-end="url(#end)"/>
+<rect class="green" x="224" y="288" width="272" height="48" rx="6"/><text class="title" x="360" y="309">Human Acceptance</text><text class="sub" x="360" y="326">Review Against Criteria</text>
+<path class="line access" d="M496 312H588V240H496" marker-end="url(#end)"/><text class="sub" x="627" y="280">Revise</text>
+<path class="line" d="M360 336V360" marker-end="url(#end)"/>
+<text class="sub" x="404" y="352">Accepted</text>
+<rect class="tan" x="224" y="360" width="272" height="48" rx="6"/><text class="title" x="360" y="381">Update Project Docs</text><text class="sub" x="360" y="398">Archive Accepted Outcomes</text>
+</svg>
