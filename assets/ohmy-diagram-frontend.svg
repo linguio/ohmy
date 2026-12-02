@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 142" width="720" role="img" aria-labelledby="title">
+<title id="title">ohmy. — Frontend foundation</title>
+<style>
+svg{font:14px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#292724}
+text{text-anchor:middle}.title{font-size:16px;font-weight:600}.sub{font-size:12px;fill:#605e59}
+.panel{fill:#f7f7f5;stroke:#d6d3d1;stroke-dasharray:5 4}
+.card{fill:#e8eef5;stroke:#8299b5}
+@media(prefers-color-scheme:dark){
+  svg{fill:#ededeb}.sub{fill:#c1c0ba}
+  .panel{fill:#232323;stroke:#525252}.card{fill:#293847;stroke:#6986a5}
+}
+</style>
+<rect class="panel" x="12" y="12" width="696" height="118" rx="10"/>
+<text class="title" x="360" y="40">Frontend Foundation</text>
+
+<rect class="card" x="28" y="56" width="208" height="58" rx="6"/>
+<text class="title" x="132" y="81">React · TypeScript</text>
+<text class="sub" x="132" y="99">UI Library &amp; Language</text>
+
+<rect class="card" x="256" y="56" width="208" height="58" rx="6"/>
+<text class="title" x="360" y="81">Vite</text>
+<text class="sub" x="360" y="99">Dev Server &amp; Build Tool</text>
+
+<rect class="card" x="484" y="56" width="208" height="58" rx="6"/>
+<text class="title" x="588" y="81">pnpm</text>
+<text class="sub" x="588" y="99">Package Manager</text>
+</svg>

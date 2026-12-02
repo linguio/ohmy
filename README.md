@@ -28,10 +28,18 @@ Agent 根据项目规范、个人 Skills 和项目文档开展开发。人工验
 
 ### 工程架构
 
-ohmy. 采用 Monorepo 统一管理前后端工程。前端采用模块化架构，支持独立软件包的开发与发布；后端采用模块化单体架构，统一构建与部署。
+ohmy. 采用 Monorepo 统一管理前后端工程。前端采用模块化架构，后端采用模块化单体架构，统一构建与部署。
 
 <p align="center">
   <img src="./assets/ohmy-diagram-engineering.svg" alt="ohmy. 工程架构" width="720">
+</p>
+
+### 前端技术底座
+
+前端使用 React 和 TypeScript 编写界面，Vite 负责开发和构建，pnpm 管理依赖。
+
+<p align="center">
+  <img src="./assets/ohmy-diagram-frontend.svg" alt="ohmy. 前端技术底座" width="720">
 </p>
 
 ### 部署架构
