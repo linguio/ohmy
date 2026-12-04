@@ -1,0 +1,42 @@
+{
+  "types": {
+    "Task": "A specific piece of work",
+    "Bug": "An unexpected problem or behavior",
+    "Feature": "A request, idea, or new functionality"
+  },
+  "labels": {
+    "accessibility": "Barrier affecting people with disabilities",
+    "bug": "Something isn't working",
+    "documentation": "Improvements or additions to documentation",
+    "duplicate": "This issue or pull request already exists",
+    "enhancement": "New feature or request",
+    "good first issue": "Good for newcomers",
+    "help wanted": "Extra attention is needed",
+    "invalid": "This doesn't seem right",
+    "question": "Further information is requested",
+    "wontfix": "This will not be worked on"
+  },
+  "issue_fields": {
+    "Priority": {
+      "options": [
+        "Urgent",
+        "High",
+        "Medium",
+        "Low"
+      ]
+    },
+    "Effort": {
+      "options": [
+        "High",
+        "Medium",
+        "Low"
+      ]
+    },
+    "Start date": {
+      "format": "YYYY-MM-DD"
+    },
+    "Target date": {
+      "format": "YYYY-MM-DD"
+    }
+  }
+}
