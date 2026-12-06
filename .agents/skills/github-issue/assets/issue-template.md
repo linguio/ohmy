@@ -12,7 +12,6 @@ issue_fields:
   Target date: null
 parent: null
 blocked_by: []
-github_issue: null
 ---
 
 # {{交付成果}}
@@ -36,7 +35,3 @@ github_issue: null
 ## 待确认事项
 
 {{具体问题和影响。没有就删除本节。}}
-
-## 验证记录
-
-待验证。
