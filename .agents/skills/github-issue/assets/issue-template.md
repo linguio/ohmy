@@ -3,7 +3,6 @@ type: null
 labels: []
 assignees: []
 projects: []
-project_status: null
 milestone: null
 issue_fields:
   Priority: null
