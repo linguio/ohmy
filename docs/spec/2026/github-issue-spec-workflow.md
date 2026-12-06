@@ -20,6 +20,8 @@
 3. 单独使用 `github-issue`，读取一条 Issue 的交付范围与验收。关联本 Spec 时，核对文件链接可访问。只改本文措辞时，Issue 的范围和进度保持原值。
 4. 在明确授权的 Issue 更新里验证验收流程。有通过证据的条目勾选并回读；仍待验证的条目保持未勾选。
 
-## 待确认事项
+## 提交证据
 
-[`github-commit` 的提交拆分方案](https://github.com/linguio/ohmy/issues/4) 继续讨论。已确认遵循常规提交规范，提交说明使用中文。该技能的设计和实现另行确定。
+- 用户要求提交时，可以保存一个尚未完成的阶段。提交说明使用中文，按可独立验证的改动目的确定提交粒度。
+- `github-commit` 在本地提交后返回哈希、范围、已跑的检查和剩余工作。任务已授权按 Issue 跟踪时，由 `github-issue` 把有用证据写回原 Issue。只涉及实现进展时，Spec 沿用当前设计。
+- 通过 [#4](https://github.com/linguio/ohmy/issues/4) 验证独立提交，再通过 [#5](https://github.com/linguio/ohmy/issues/5) 验证三个技能的交接。
