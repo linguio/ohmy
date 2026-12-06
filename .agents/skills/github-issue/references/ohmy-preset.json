@@ -6,5 +6,6 @@
   ],
   "assignees": [
     "linguio"
-  ]
+  ],
+  "milestone_strategy": "latest_open"
 }

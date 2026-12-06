@@ -11,7 +11,7 @@ description: 当用户要把讨论整理成 GitHub Issue、要求处理指定 Is
 
 - 优先使用用户明确指定的 Issue、仓库和 Project。已有 Issue 用其实际所属仓库。新建时，可使用当前检出的仓库在 GitHub 上可唯一确认的目标；遇到本仓库、fork、上游或多个 Project 都可能是目标时，再向用户确认。Project 可从明确指定的目标、相关 Issue 已确认的看板或匹配的预设取得。
 - 本技能可直接用于任何能通过官方 MCP 访问的 GitHub 仓库。项目预设可选。目标仓库已有 `.github/github-issue.json` 时，只在其 `repository` 与目标 `owner/repo` 匹配时使用。[ohmy 预设](references/ohmy-preset.json) 仅匹配 `linguio/ohmy`。用户指令优先，其次使用匹配的仓库配置，再使用同仓库的内置预设。各项目的负责人、Project、版本和字段配置按各自仓库确认。
-- 预设可提供 `projects`、`assignees`、`milestone`、`timezone`，以及按 `owner/number` 设置的 `project_status` 映射。映射可为某个 Project 指定实际的 `field`，并按需填写 `todo`、`in_progress`、`blocked`、`done` 或 `canceled` 对应的线上选项名。只有需要消除歧义时才配置这张表，例如将 `in_progress` 映射为该项目的 `Doing`。
+- 预设可提供 `projects`、`assignees`、`milestone`、`milestone_strategy`、`timezone`，以及按 `owner/number` 设置的 `project_status` 映射。映射可为某个 Project 指定实际的 `field`，并按需填写 `todo`、`in_progress`、`blocked`、`done` 或 `canceled` 对应的线上选项名。只有需要消除歧义时才配置这张表，例如将 `in_progress` 映射为该项目的 `Doing`。
 
 ## 何时触发
 
@@ -30,7 +30,7 @@ GitHub 操作统一使用 GitHub 官方 MCP。先查[官方工具清单](https:/
 - 讨论内容可以在聊天里按独立交付项拆成多条。用户明确要求先发布仍在讨论的 Issue 时，在正文列明待定项和影响。
 - 先根据本条 Issue 的交付内容判断类别。本地字典提供 Type、标签和其他字段的候选写法。发布或更新前，用官方 MCP 核对本次要写入的字段和选项。可直接选择线上定义中符合本条 Issue 语义的 Type 和标签，包括本地字典尚未收录的值。标签可选零个或多个。未变动的字段无需重查，同一批次内可复用同一目标的核对结果。仅在用户要求同步时更新本地字典。正文范围取自已确认的讨论。
 - 按影响和阻塞程度判断 Priority。按改动范围、联调和验证复杂度估 Effort。关键范围未明时可留空。已有排期用已确认日期。实际开工时可补空白的 Start date。Target date 按明确截止日或获授权的排期填写。用 `YYYY-MM-DD`，目标日不得早于开始日。验证记录可以保留实际完成时间。
-- Milestone 优先采用用户为本条 Issue 指定的版本。用户未指定时，可采用项目预设中由用户确认的当前交付 Milestone（仓库内的编号和名称）。最新版 Release、标签和近期 Issue 只能提供线索，不能用来推断当前 Milestone。仅在官方 MCP 能核实唯一编号，或项目预设已有适用的已确认编号时绑定。缺少可用编号时留空并说明。
+- Milestone 优先采用用户为本条 Issue 指定的版本。用户未指定时，按目标仓库预设的 `milestone` 或 `milestone_strategy` 处理。`latest_open` 表示每次新建 Issue 或补齐空白 Milestone 时，先通过官方 MCP 查可用的开放 Milestone，并直接绑定可确认的最新项，无需逐次询问。能列仓库 Milestone 时按创建时间取最新；当前连接缺少列举工具时，分页读取目标 Project 中该仓库仍开放的 Issue 及其 `Milestone` 字段，只采用明确属于该仓库且状态为 open 的条目，取其中编号最大的可核实 Milestone，并说明来源是看板可见范围。明确指定的版本仍优先；已有 Milestone 保留。无可核实选项时按已确认的仓库预设处理，否则留空并说明。
 
 ## 处理线上字段差异
 
@@ -53,8 +53,14 @@ GitHub 操作统一使用 GitHub 官方 MCP。先查[官方工具清单](https:/
 | 确认范围、依赖或排期有变，或出现、解除阻塞 | 只更新受影响的正文、字段或原生关系，记录需要后续执行者知道的原因。 |
 | 创建相关 PR | 保留 PR 和 Issue 的关联，更新能帮助跟踪评审或交付的链接。 |
 | 完成验收 | 按验收项记录结果，链接 PR 或检查运行；部分通过时保留未完成项。 |
-| 完整交付或取消 | 核实关闭授权，填写实际原因，再同步 Issue 状态和适用的 Project Status。 |
+| 完整交付或取消 | 核实关闭授权。完成类关闭先执行验收清单核对，再填写关闭原因并同步 Issue 状态和适用的 Project Status。取消或重复时写清原因，保留未完成的验收项。 |
 | 原交付未满足验收 | 有重开授权时恢复同一条 Issue，写清失败证据和剩余工作。独立的新需求按新建规则处理。 |
+
+## 完成类关闭前的验收清单
+
+1. 从官方 MCP 读取 Issue 最新正文，逐项对照验收清单和可核实的证据。把实际通过的条目标为 `[x]`，在验证记录中写明验证方式和结果，必要时链接 PR 或检查运行。
+2. 仍缺证据或未通过的必需项保持未勾选，Issue 继续打开。用户明确授权豁免时，记录具体豁免和原因。取消或重复关闭时，保留各条验收项的实际结果。
+3. 写回清单后先回读，确认勾选和证据已保存，再执行完成类关闭。关闭后再回读 Issue State 和适用的 Project Status。清单写入失败时保留 Issue 打开并报告未完成项。
 
 ## 发布与更新
 
